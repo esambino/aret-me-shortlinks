@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Short URLs collection - read-only for functions, no direct client access
+    match /short_urls/{shortCode} {
+      // Only allow reads for analytics (optional)
+      allow read: if false; // Disable client reads for security
+      
+      // Only allow writes from server/functions
+      allow write: if false; // All writes handled by Cloud Functions
+    }
+    
+    // Optional: Analytics collection for detailed tracking
+    match /analytics/{docId} {
+      allow read, write: if false; // Functions only
+    }
+    
+    // Default: deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

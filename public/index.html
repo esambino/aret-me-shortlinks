@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>aret.me</title>
+    <script>
+        // Environment-based redirect
+        const isProduction = window.location.hostname !== 'localhost';
+        const redirectUrl = isProduction ? 'https://arete.community' : 'http://localhost:3000';
+        window.location.href = redirectUrl;
+    </script>
+    <meta http-equiv="refresh" content="0;url=http://localhost:3000">
+</head>
+<body>
+    <p>Redirecting to Arete Community...</p>
+</body>
+</html>
